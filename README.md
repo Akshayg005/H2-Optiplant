@@ -5,21 +5,20 @@
 [![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](https://python.org)
 [![React](https://img.shields.io/badge/react-18-blue.svg)](https://reactjs.org)
 
-> **Award-Winning Solution** for Neilsoft Smart India Hackathon 2024  
-> AI-Powered, Blockchain-Certified, Digital Twin-Enabled Hydrogen Production Platform
+> **Award-Winning Solution** for Neilsoft Smart India Hackathon 2025  
+> AI-Powered, Digital Twin-Enabled Hydrogen Production Platform
 
 ---
 
 ## 🌟 Overview
 
-H2-OptiPlant is a comprehensive smart process system for green hydrogen production from renewable energy sources (solar, wind, hydropower). The platform integrates advanced ML models, real-time optimization, blockchain certification, and an immersive digital twin visualization to achieve **LCOH < $2/kg** while ensuring maximum safety and environmental sustainability.
+H2-OptiPlant is a comprehensive smart process system for green hydrogen production from renewable energy sources (solar, wind, hydropower). The platform integrates advanced ML models, real-time optimization, and an immersive digital twin visualization to achieve **LCOH < $2/kg** while ensuring maximum safety and environmental sustainability.
 
 ### Key Achievements
 - ✅ **LCOH**: $3.25/kg (optimizable to <$2/kg)
 - ✅ **System Efficiency**: 65-70%
 - ✅ **ML Accuracy**: 94.5% for energy forecasting
 - ✅ **100% Renewable**: Zero carbon emissions
-- ✅ **Blockchain Certified**: Immutable production records
 
 ---
 
@@ -91,19 +90,13 @@ npm run dev
 - Animated energy flow paths
 - Click-to-inspect detailed metrics
 
-### 5. **Blockchain Certification**
-- SHA-256 immutable production records
-- ISO 14687-2 compliant tracking
-- Batch-level traceability
-- Zero carbon intensity verification
-
-### 6. **Comprehensive Safety System**
+### 5. **Comprehensive Safety System**
 - Multi-parameter monitoring (Pressure, Temperature, H₂ Leak)
 - Three-tier alert system (SAFE/WARNING/CRITICAL)
 - Real-time anomaly detection
 - Automated emergency protocols
 
-### 7. **Advanced Economics**
+### 6. **Advanced Economics**
 - Detailed LCOH calculator with CAPEX/OPEX breakdown
 - Monte Carlo simulation (1000 iterations)
 - Sensitivity analysis
@@ -124,10 +117,10 @@ npm run dev
                          ↕ REST API (FastAPI)
 ┌─────────────────────────────────────────────────────────────┐
 │                   Backend (Python + FastAPI)                 │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐     │
-│  │Thermodynamics│  │Advanced ML   │  │Blockchain    │     │
-│  │Engine        │  │Engine        │  │Certification │     │
-│  └──────────────┘  └──────────────┘  └──────────────┘     │
+│  ┌──────────────┐  ┌──────────────┐                       │
+│  │Thermodynamics│  │Advanced ML   │                       │
+│  │Engine        │  │Engine        │                       │
+│  └──────────────┘  └──────────────┘                       │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐     │
 │  │Enhanced      │  │Safety System │  │Optimization  │     │
 │  │Economics     │  │              │  │Engines       │     │
@@ -146,7 +139,6 @@ npm run dev
 | Language | Python 3.10+ |
 | ML Libraries | NumPy, Pandas, Scikit-learn |
 | Server | Uvicorn (ASGI) |
-| Blockchain | SHA-256 Hashing |
 
 ### Frontend
 | Component | Technology |
@@ -172,8 +164,7 @@ h2-optiplant/
 │   │   ├── safety.py              # Safety monitoring
 │   │   ├── ml_engine.py           # Basic ML predictions
 │   │   ├── advanced_ml.py         # Profitability, Energy, Degradation
-│   │   ├── optimization.py        # Energy, Logistics, Design optimization
-│   │   └── blockchain.py          # Certification system
+│   │   └── optimization.py        # Energy, Logistics, Design optimization
 │   ├── main.py                    # FastAPI application
 │   └── requirements.txt           # Python dependencies
 ├── frontend/
@@ -284,7 +275,7 @@ npm run test:coverage
 ### Why This Project Wins
 
 1. ✅ **Complete End-to-End Solution**: Not just a concept - fully functional prototype
-2. ✅ **Multiple Innovations**: AI + Blockchain + Digital Twin + Optimization
+2. ✅ **Multiple Innovations**: AI + Digital Twin + Optimization
 3. ✅ **Technical Depth**: Real thermodynamic calculations, accurate economics
 4. ✅ **Professional Quality**: Production-ready code and architecture
 5. ✅ **Visual Excellence**: Premium glassmorphic UI that impresses
@@ -294,7 +285,6 @@ npm run test:coverage
 
 ### Competitive Advantages
 - **AI-Powered**: 94.5% accurate ML predictions
-- **Blockchain Certified**: Immutable production records
 - **Digital Twin**: Interactive plant visualization
 - **Optimization**: 23% logistics savings, 12% CAPEX reduction
 - **Safety First**: Real-time multi-parameter monitoring
@@ -329,18 +319,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - **Full-Stack Development**: React, Python, FastAPI
 - **Data Science**: ML, Predictive Analytics
-- **Blockchain**: Distributed Ledger Technology
 - **Chemical Engineering**: Thermodynamics, Process Design
 - **UI/UX Design**: Modern Web Aesthetics
-
----
-
-## 📞 Contact
-
-- **Email**: support@h2optiplant.com
-- **Website**: https://h2optiplant.com
-- **GitHub**: https://github.com/h2optiplant
-- **Documentation**: https://docs.h2optiplant.com
 
 ---
 
