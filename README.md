@@ -1,11 +1,11 @@
 # 🏆 H2-OptiPlant - Smart Green Hydrogen Production System
 
-[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/h2optiplant)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/Akshayg005/H2-Optiplant)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/license/mit)
 [![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](https://python.org)
 [![React](https://img.shields.io/badge/react-18-blue.svg)](https://reactjs.org)
 
-> **Award-Winning Solution** for Neilsoft Smart India Hackathon 2025  
+> **Winner, Smart India Hackathon 2025** (problem statement SIH25260)  
 > AI-Powered, Digital Twin-Enabled Hydrogen Production Platform
 
 ---
@@ -26,15 +26,15 @@ H2-OptiPlant is a comprehensive smart process system for green hydrogen producti
 
 ### Prerequisites
 - Python 3.10+
-- Node.js 18+
+- Node.js 20.19+ or 22.12+
 - npm 9+
 
 ### Installation
 
 #### 1. Clone Repository
 ```bash
-git clone https://github.com/your-org/h2-optiplant.git
-cd h2-optiplant
+git clone https://github.com/Akshayg005/H2-Optiplant.git
+cd H2-Optiplant
 ```
 
 #### 2. Backend Setup
@@ -47,13 +47,14 @@ venv\Scripts\activate
 # Linux/Mac
 source venv/bin/activate
 
-pip install -r requirements.txt
+pip install fastapi uvicorn numpy pandas requests python-multipart
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 #### 3. Frontend Setup
+In a second terminal, from the project root:
 ```bash
-cd ../frontend
+cd frontend
 npm install
 npm run dev
 ```
@@ -92,6 +93,7 @@ npm run dev
 
 ### 5. **Comprehensive Safety System**
 - Multi-parameter monitoring (Pressure, Temperature, H₂ Leak)
+- Safety score (0-100) combining pressure, thermal, leak and structural risk
 - Three-tier alert system (SAFE/WARNING/CRITICAL)
 - Real-time anomaly detection
 - Automated emergency protocols
@@ -110,7 +112,7 @@ npm run dev
 ┌─────────────────────────────────────────────────────────────┐
 │                  Frontend (React + Vite)                     │
 │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐   │
-│  │Dashboard │  │Digital   │  │Analytics │  │Settings  │   │
+│  │Dashboard │  │Digital   │  │Analytics │  │Safety    │   │
 │  │          │  │Twin      │  │          │  │          │   │
 │  └──────────┘  └──────────┘  └──────────┘  └──────────┘   │
 └─────────────────────────────────────────────────────────────┘
@@ -137,15 +139,17 @@ npm run dev
 |-----------|-----------|
 | Framework | FastAPI |
 | Language | Python 3.10+ |
-| ML Libraries | NumPy, Pandas, Scikit-learn |
+| Data & Modeling | NumPy, Pandas |
 | Server | Uvicorn (ASGI) |
 
 ### Frontend
 | Component | Technology |
 |-----------|-----------|
 | Framework | React 18 |
-| Build Tool | Vite 5 |
+| Build Tool | Vite 7 |
 | Styling | Tailwind CSS + Custom Glassmorphism |
+| Routing | React Router |
+| Data Fetching | Axios |
 | Charts | Recharts |
 | Animations | Framer Motion |
 | Icons | Lucide React |
@@ -155,41 +159,53 @@ npm run dev
 ## 📁 Project Structure
 
 ```
-h2-optiplant/
+H2-Optiplant/
 ├── backend/
 │   ├── modules/
-│   │   ├── thermo.py              # Thermodynamics calculations
-│   │   ├── economics.py           # Basic LCOH calculator
-│   │   ├── enhanced_economics.py  # Advanced LCOH + Monte Carlo
-│   │   ├── safety.py              # Safety monitoring
-│   │   ├── ml_engine.py           # Basic ML predictions
-│   │   ├── advanced_ml.py         # Profitability, Energy, Degradation
-│   │   └── optimization.py        # Energy, Logistics, Design optimization
-│   ├── main.py                    # FastAPI application
-│   └── requirements.txt           # Python dependencies
+│   │   ├── thermo.py                    # Thermodynamics calculations
+│   │   ├── economics.py                 # Basic LCOH calculator
+│   │   ├── enhanced_economics.py        # Advanced LCOH + Monte Carlo
+│   │   ├── safety.py                    # Safety monitoring
+│   │   ├── safety_monitor_ml.py         # Safety score and risk factors
+│   │   ├── ml_engine.py                 # Basic ML predictions
+│   │   ├── advanced_ml.py               # Profitability, Energy, Degradation
+│   │   ├── optimization.py              # Energy, Logistics, Design optimization
+│   │   ├── logistics_optimizer_ml.py    # Fleet and delivery routes
+│   │   ├── profit_predictor_rl.py       # Profit prediction
+│   │   ├── recommendation_system_rl.py  # Plant recommendations
+│   │   ├── weather_api.py               # Weather data
+│   │   ├── chatbot_gemini.py            # Customer assistant
+│   │   ├── blockchain.py                # Hydrogen certificates
+│   │   ├── auth.py                      # Sign-in and roles
+│   │   └── database.py                  # MongoDB data layer
+│   ├── main.py                          # FastAPI application
+│   ├── seed_database.py                 # Demo data
+│   └── requirements.txt                 # Python dependencies
 ├── frontend/
 │   ├── src/
-│   │   ├── components/
-│   │   │   ├── Sidebar.jsx
-│   │   │   ├── Header.jsx
-│   │   │   ├── ProductionMonitor.jsx
-│   │   │   ├── EnergyMixChart.jsx
-│   │   │   ├── SafetyPanel.jsx
-│   │   │   ├── FinancialPanel.jsx
-│   │   │   └── PredictionChart.jsx
+│   │   ├── components/                  # Sidebar, header, charts and panels
+│   │   │   ├── ui/                      # Buttons, cards, badges, tooltips
+│   │   │   ├── aceternity/              # Backgrounds and 3D cards
+│   │   │   └── react-bits/              # Text and pointer effects
 │   │   ├── pages/
 │   │   │   ├── Dashboard.jsx
+│   │   │   ├── EnhancedDashboard.jsx
 │   │   │   ├── DigitalTwin.jsx
-│   │   │   └── AdvancedAnalytics.jsx
+│   │   │   ├── AdvancedAnalytics.jsx
+│   │   │   ├── MLAnalytics.jsx
+│   │   │   └── SafetyMonitor.jsx
+│   │   ├── lib/utils.js
 │   │   ├── App.jsx
 │   │   ├── main.jsx
-│   │   └── index.css              # Enhanced styling
+│   │   └── index.css                    # Enhanced styling
+│   ├── vite.config.js
 │   ├── tailwind.config.js
 │   ├── postcss.config.js
 │   └── package.json
-├── TECHNICAL_DOCUMENTATION.md     # Complete technical docs
-├── PROJECT_DOCUMENTATION.md       # Innovation & features
-└── README.md                      # This file
+├── TECHNICAL_DOCUMENTATION.md           # Complete technical docs
+├── PROJECT_DOCUMENTATION.md             # Innovation & features
+├── DATA_FLOW_ARCHITECTURE.md            # How data moves through the system
+└── README.md                            # This file
 ```
 
 ---
@@ -228,28 +244,11 @@ h2-optiplant/
 
 ---
 
-## 🧪 Testing
-
-### Run Backend Tests
-```bash
-cd backend
-pytest tests/ -v --cov=modules
-```
-
-### Run Frontend Tests
-```bash
-cd frontend
-npm run test
-npm run test:coverage
-```
-
----
-
 ## 📚 Documentation
 
 - **[Technical Documentation](TECHNICAL_DOCUMENTATION.md)**: Complete API reference, installation guide, troubleshooting
 - **[Project Documentation](PROJECT_DOCUMENTATION.md)**: Innovations, competitive advantages, winning strategy
-- **[Walkthrough](walkthrough.md)**: Implementation details and testing results
+- **[Data Flow Architecture](DATA_FLOW_ARCHITECTURE.md)**: How data moves through the system, and how to connect plant sensors
 - **[API Docs](http://localhost:8000/docs)**: Interactive Swagger UI (when server is running)
 
 ---
@@ -304,14 +303,14 @@ We welcome contributions! Please follow these steps:
 
 ### Code Style
 - **Python**: PEP 8
-- **JavaScript**: ESLint + Prettier
+- **JavaScript**: ESLint
 - **Commits**: Conventional Commits format
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Released under the [MIT License](https://opensource.org/license/mit).
 
 ---
 
@@ -326,7 +325,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
-- **Neilsoft** for organizing the Smart India Hackathon
+- **Neilsoft** and the **Smart India Hackathon** organizers
 - **India's National Green Hydrogen Mission** for inspiration
 - **Open Source Community** for amazing tools and libraries
 
