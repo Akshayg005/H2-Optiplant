@@ -38,10 +38,12 @@ const MLAnalytics = () => {
         setLoading(true);
         try {
             const response = await axios.post(`${API_URL}/api/ml-rl/recommend-plant`, {
-                order_id: 'ORD-DEMO',
-                quantity_kg: 100,
-                delivery_location: 'Delhi, India',
-                priority: 0.8
+                order: {
+                    order_id: 'ORD-DEMO',
+                    quantity_kg: 100,
+                    delivery_location: 'Delhi, India',
+                    priority: 0.8
+                }
             });
             setRecommendations(response.data);
         } catch (error) {

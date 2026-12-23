@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import Body, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from modules.thermo import calculate_efficiency
 from modules.economics import calculate_lcoh
@@ -12,6 +12,7 @@ from modules.weather_api import get_real_time_energy_data
 from modules.ml_accuracy import get_model_accuracy_report, get_individual_model_accuracy
 import random
 import os
+from datetime import datetime
 
 app = FastAPI(
     title="H2-OptiPlant API", 
@@ -240,7 +241,7 @@ def get_plant_profit_trends(plant_id: str, days: int = 30):
 
 # Recommendation System
 @app.post("/api/ml-rl/recommend-plant")
-def recommend_plant_for_order(order: dict, plants: list = None):
+def recommend_plant_for_order(order: dict = Body(...), plants: list = Body(None)):
     """Recommend optimal plant for customer order"""
     from modules.recommendation_system_rl import get_plant_recommendation_for_order
     
@@ -271,7 +272,7 @@ def analyze_container_safety_ml(container: dict):
     return analyze_container_safety(container)
 
 @app.post("/api/ml-rl/plant-safety")
-def analyze_plant_safety_all(plant_id: str, containers: list):
+def analyze_plant_safety_all(plant_id: str, containers: list = Body(...)):
     """Analyze safety for entire plant"""
     from modules.safety_monitor_ml import analyze_plant_safety
     return analyze_plant_safety(plant_id, containers)
@@ -290,13 +291,13 @@ def chat_with_bot(message: dict):
 
 # Logistics Optimizer
 @app.post("/api/logistics/optimize")
-def optimize_logistics_routes(deliveries: list):
+def optimize_logistics_routes(deliveries: list = Body(...)):
     """Optimize delivery routes and fleet requirements"""
     from modules.logistics_optimizer_ml import optimize_delivery_logistics
     return optimize_delivery_logistics(deliveries)
 
 @app.post("/api/logistics/fleet-tracking")
-def track_fleet_realtime(vehicles: list):
+def track_fleet_realtime(vehicles: list = Body(...)):
     """Get real-time fleet tracking data"""
     from modules.logistics_optimizer_ml import track_fleet_realtime
     return track_fleet_realtime(vehicles)
@@ -348,7 +349,7 @@ def get_demo_dashboard_with_rl():
         "dashboard_type": "RL-Enhanced Demo",
         "profit_prediction": profit_prediction,
         "safety_analysis": safety_analysis,
-        "timestamp": os.popen('echo %date% %time%').read().strip()
+        "timestamp": datetime.now().isoformat(timespec='seconds')
     }
 
 if __name__ == "__main__":

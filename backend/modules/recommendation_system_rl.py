@@ -108,7 +108,12 @@ class PlantSelectionAgent(RecommendationAgent):
                 "confidence": round(plant_score * 100, 2),
                 "estimated_delivery_days": round(plant['distance_to_customer_km'] / 200, 1),
                 "cost_estimate_usd": round(order['quantity_kg'] * plant['price_per_kg'], 2),
+                "available_capacity_kg": plant['current_capacity_available'],
+                "distance_km": plant['distance_to_customer_km'],
+                "price_per_kg": plant['price_per_kg'],
+                "energy_score": plant['energy_score'],
                 "benefits": self._get_plant_benefits(plant, order),
+                "reason": ", ".join(self._get_plant_benefits(plant, order)),
                 "requires_approval": True
             })
         
@@ -116,7 +121,7 @@ class PlantSelectionAgent(RecommendationAgent):
         recommendations.sort(key=lambda x: x['match_score'], reverse=True)
         
         return {
-            "order_id": order.get('id'),
+            "order_id": order.get('order_id', order.get('id')),
             "recommendations": recommendations[:3],  # Top 3
             "top_choice": recommendations[0],
             "recommendation_reason": self._explain_recommendation(recommendations[0], order)

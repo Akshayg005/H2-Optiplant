@@ -47,7 +47,7 @@ venv\Scripts\activate
 # Linux/Mac
 source venv/bin/activate
 
-pip install fastapi uvicorn numpy pandas requests python-multipart
+pip install -r requirements.txt
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 

@@ -196,20 +196,23 @@ def predict_profitability_rl(plant_data: Dict) -> Dict:
     equipment_health = plant_data.get('equipment_health_score', 85) / 100
     storage_health = plant_data.get('storage_health_score', 90) / 100
     
+    energy_score = 1 - (energy_cost / 0.12)  # Normalize (lower cost = higher score)
+    inventory_score = 1 - (inventory_days / 30)  # Lower inventory days = better
+    
     # Create state vector
     state = np.array([
         weather_score,
         machine_efficiency,
         labor_productivity,
-        1 - (energy_cost / 0.12),  # Normalize (lower cost = higher score)
-        1 - (inventory_days / 30),  # Lower inventory days = better
+        energy_score,
+        inventory_score,
         h2_price / 6.0,  # Normalize to 0-1 range
         equipment_health,
         storage_health
     ], dtype=np.float32)
     
     # Get recommended action
-    action = trained_agent.get_action(state)
+    action = int(trained_agent.get_action(state))
     
     # Calculate current profitability score
     env = PlantProfitEnvironment()
@@ -217,8 +220,8 @@ def predict_profitability_rl(plant_data: Dict) -> Dict:
         'weather_score': weather_score,
         'machine_efficiency': machine_efficiency,
         'labor_productivity': labor_productivity,
-        'energy_cost_index': 1 - state[3],
-        'inventory_level': 1 - state[4],
+        'energy_cost_index': 1 - energy_score,
+        'inventory_level': 1 - inventory_score,
         'h2_price_index': h2_price / 6.0,
         'equipment_health': equipment_health,
         'storage_health': storage_health
@@ -261,7 +264,7 @@ def predict_profitability_rl(plant_data: Dict) -> Dict:
         risk_factors.append("Equipment degradation detected")
     if weather_score < 0.6:
         risk_factors.append("Unfavorable weather conditions")
-    if state[3] < 0.5:  # High energy cost
+    if energy_score < 0.5:  # High energy cost
         risk_factors.append("High electricity costs impacting margins")
     
     return {
